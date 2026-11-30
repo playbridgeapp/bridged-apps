@@ -113,6 +113,7 @@ for (const modern of [false, true]) {
     await castMovie(movie(id), stream, 12_000, (point) => points.push(point), modern ? options : undefined);
     const item = calls[0].payload.items[0];
     assert.equal(calls[0].method, modern ? 'play' : 'linkCast');
+    assert.equal(calls[0].payload.preplay, true);
     assert.ok(item.id.length <= 128);
     assert.equal(item.startPositionMs, 12_000);
     assert.equal(JSON.stringify(calls).includes(id), false);
