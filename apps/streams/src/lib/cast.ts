@@ -108,7 +108,7 @@ export async function castMovie(meta: Meta, stream: Stream, startPositionMs: num
   const item = await addSubtitles(castItem(meta, stream, ids, undefined, startPositionMs), meta, ids, options);
   let session: LinkedSession;
   try {
-    session = await openPlayback({ items: [item], startIndex: 0, metadata: metadata(meta) }, options);
+    session = await openPlayback({ items: [item], startIndex: 0, metadata: metadata(meta), preplay: true }, options);
   } catch (error) {
     if (options || (error as { code?: string })?.code !== 'unsupported_target') throw error;
     directCast(meta, stream, startPositionMs);
@@ -163,7 +163,7 @@ export async function lazyCastSeries(
   const thisGeneration = generation;
   const ids = new CastItemIds(ordered.map((video) => video.id));
   const first = await addSubtitles(castItem(meta, selectedStream, ids, selectedVideo, startPositionMs), meta, ids, options);
-  const session = await openPlayback({ items: [first], startIndex: 0, metadata: metadata(meta) }, options);
+  const session = await openPlayback({ items: [first], startIndex: 0, metadata: metadata(meta), preplay: true }, options);
   if (thisGeneration !== generation) {
     await session.unlink();
     return;
